@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h1 class="fw-bold">
+        📋 Listado de Tareas
+    </h1>
+
+    <a
+        href="{{ url_for('bp_tarea.create') }}"
+        class="btn btn-primary"
+    >
+        ➕ Nueva tarea
+    </a>
+
+</div>
+
+<div class="card shadow p-4">
+
+    <table class="table table-hover align-middle">
+
+        <thead class="table-dark">
+
+            <tr>
+                <th>ID</th>
+                <th>Descripción</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for item in tareas %}
+
+            <tr>
+
+                <td>{{ item.id }}</td>
+
+                <td>{{ item.descripcion }}</td>
+
+                <td>
+
+                    {% if item.completado %}
+
+                        <span class="badge bg-success">
+                            ✅ Completado
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-warning text-dark">
+                            ⏳ Pendiente
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <a
+                        href="{{ url_for('bp_tarea.edit', id=item.id) }}"
+                        class="btn btn-warning btn-sm"
+                    >
+                        ✏ Editar
+                    </a>
+
+                    <a
+                        href="{{ url_for('bp_tarea.delete', id=item.id) }}"
+                        class="btn btn-danger btn-sm"
+                        onclick="return confirm('¿Seguro que deseas eliminar esta tarea?')"
+                    >
+                        🗑 Eliminar
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="4" class="text-center">
+                    No hay tareas registradas
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

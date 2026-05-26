@@ -1,0 +1,42 @@
+body{
+    background: #f4f6f9;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* NAVBAR */
+.navbar{
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+}
+
+/* CARDS */
+.card{
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+}
+
+/* BOTONES */
+.btn{
+    border-radius: 10px;
+    transition: .2s;
+}
+
+.btn:hover{
+    transform: scale(1.03);
+}
+
+/* TABLAS */
+.table{
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* TITULOS */
+h1,h2{
+    color: #1f2937;
+}
+
+/* ALERTAS */
+.alert{
+    border-radius: 10px;
+}

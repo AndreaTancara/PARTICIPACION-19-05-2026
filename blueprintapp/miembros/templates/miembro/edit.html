@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4">
+
+    <h2 class="mb-4">
+        ✏ Editar Miembro
+    </h2>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label>Nombre</label>
+
+            <input
+                type="text"
+                name="nombre"
+                class="form-control"
+                value="{{ miembro.nombre }}"
+                required
+            >
+        </div>
+
+        <div class="mb-3">
+            <label>Email</label>
+
+            <input
+                type="email"
+                name="email"
+                class="form-control"
+                value="{{ miembro.email }}"
+                required
+            >
+        </div>
+
+        <button class="btn btn-primary">
+            Guardar cambios
+        </button>
+
+        <a href="/miembros/" class="btn btn-secondary">
+            Cancelar
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
